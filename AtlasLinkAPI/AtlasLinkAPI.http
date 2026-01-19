@@ -1,0 +1,94 @@
+@AtlasLinkAPI_HostAddress = http://localhost:5011
+
+### Register
+POST {{AtlasLinkAPI_HostAddress}}/api/user/register
+Content-Type: application/json
+
+{
+  "userName": "ivan",
+  "displayName": "Ivan",
+  "email": "ivan@example.com",
+  "bio": "Travel enthusiast",
+  "password": "123456"
+}
+
+### Login
+POST {{AtlasLinkAPI_HostAddress}}/api/user/login
+Content-Type: application/json
+
+{
+  "userName": "ivan",
+  "password": "123456"
+}
+
+### Create trip
+POST {{AtlasLinkAPI_HostAddress}}/api/trip
+Content-Type: application/json
+
+{
+  "ownerUserID": 1,
+  "title": "Thassos weekend",
+  "startDate": "2026-06-01T00:00:00Z",
+  "endDate": "2026-06-03T00:00:00Z",
+  "coverImageUrl": "https://example.com/cover.jpg",
+  "description": "Plan: beaches + food",
+  "imageUrls": ["https://example.com/1.jpg", "https://example.com/2.jpg"]
+}
+
+### Feed
+GET {{AtlasLinkAPI_HostAddress}}/api/trip/feed?page=1&pageSize=20
+
+### Admin login (seeded on first run)
+POST {{AtlasLinkAPI_HostAddress}}/api/user/login
+Content-Type: application/json
+
+{
+  "userName": "admin",
+  "password": "admin123"
+}
+
+### List pending trips (admin)
+GET {{AtlasLinkAPI_HostAddress}}/api/admin/trips/pending?adminUserId=2&page=1&pageSize=20
+
+### Approve a trip (admin)
+POST {{AtlasLinkAPI_HostAddress}}/api/admin/trips/1/moderate
+Content-Type: application/json
+
+{
+  "adminUserID": 2,
+  "moderationStatus": 1,
+  "note": "Looks good"
+}
+
+### Trip details (public only for approved)
+GET {{AtlasLinkAPI_HostAddress}}/api/trip/1
+
+### Trip details (owner/admin can view pending/rejected)
+GET {{AtlasLinkAPI_HostAddress}}/api/trip/1?viewerUserId=1
+
+### Mark interested
+POST {{AtlasLinkAPI_HostAddress}}/api/trip/1/interest/1
+
+### Add comment
+POST {{AtlasLinkAPI_HostAddress}}/api/comment
+Content-Type: application/json
+
+{
+  "tripPostID": 1,
+  "userID": 1,
+  "content": "И аз искам да дойда!"
+}
+
+### Delete comment (owner or admin)
+DELETE {{AtlasLinkAPI_HostAddress}}/api/comment/1?requesterUserId=2
+
+### Complete trip (visited places)
+POST {{AtlasLinkAPI_HostAddress}}/api/trip/1/complete
+Content-Type: application/json
+
+{
+  "visitedPlaces": [
+    { "placeId": "ChIJ...", "name": "Golden Beach", "lat": 40.7, "lng": 24.7 },
+    { "placeId": "ChIJ...", "name": "Limenas", "lat": 40.8, "lng": 24.7 }
+  ]
+}
